@@ -31,7 +31,7 @@ const addProdact = async (req, res) => {
     });
 
     write_file("prodact.json", prodact);
-    res.status(302).redirect("http://localhost:4001/get_all_prodacts")
+    res.status(302).redirect("http://localhost:4001/get_all_prodacts");
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -43,6 +43,16 @@ const addProdact = async (req, res) => {
 
 const getOneProdact = async (req, res) => {
   try {
+    const { id } = req.params;
+    const products = read_file("prodact.json");
+
+    const foundedProdact = products.find((product) => product.id === id);
+
+    if (!foundedProdact) {
+      return res.status(302).redirect("http://localhost:4001/get_all_products");
+    }
+
+    res.status(200).render("details", { foundedProdact });
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -54,6 +64,26 @@ const getOneProdact = async (req, res) => {
 
 const updateProdact = async (req, res) => {
   try {
+    const prodacts = read_file("prodact.json");
+    const { title, description, price } = req.body;
+    const { id } = req.params;
+
+    const foundedProdact = prodacts.find((prodact) => prodact.id === id);
+
+    if (!foundedProdact) {
+      return res.status(302).redirect("http://localhost:4001/get_all_products");
+    }
+
+    prodacts.forEach((element) => {
+      if (element.id === id) {
+        element.title = title ? title : element.title;
+        element.description = description ? description : element.description;
+        element.price = price ? price : element.price;
+      }
+    });
+
+    write_file("prodact.json", prodacts);
+    res.status(302).redirect("http://localhost:4001/get_all_products");
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -65,6 +95,23 @@ const updateProdact = async (req, res) => {
 
 const deleteProdact = async (req, res) => {
   try {
+    const { id } = req.params;
+    const prodacts = read_file("prodact.json");
+
+    const foundedProdact = prodacts.find((element) => element.id === id);
+
+    if (!foundedProdact) {
+      return res.status(302).redirect("http://localhost:4001/get_all_products");
+    }
+
+    prodacts.forEach((item, idx) => {
+      if (item.id === id) {
+        prodacts.splice(idx, 1);
+      }
+    });
+
+    write_file("prodact.json", prodacts);
+    res.status(302).redirect("http://localhost:4001/get_all_products");
   } catch (error) {
     res.status(500).json({
       message: error.message,
