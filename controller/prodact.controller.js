@@ -49,7 +49,7 @@ const getOneProdact = async (req, res) => {
     const foundedProdact = products.find((product) => product.id === id);
 
     if (!foundedProdact) {
-      return res.status(302).redirect("http://localhost:4001/get_all_products");
+      return res.status(302).redirect("http://localhost:4001/get_all_prodacts");
     }
 
     res.status(200).render("details", { foundedProdact });
@@ -71,7 +71,7 @@ const updateProdact = async (req, res) => {
     const foundedProdact = prodacts.find((prodact) => prodact.id === id);
 
     if (!foundedProdact) {
-      return res.status(302).redirect("http://localhost:4001/get_all_products");
+      return res.status(302).redirect("http://localhost:4001/get_all_prodacts");
     }
 
     prodacts.forEach((element) => {
@@ -83,10 +83,10 @@ const updateProdact = async (req, res) => {
     });
 
     write_file("prodact.json", prodacts);
-    res.status(302).redirect("http://localhost:4001/get_all_products");
+    res.status(302).redirect("http://localhost:4001/get_all_prodacts");
   } catch (error) {
     res.status(500).json({
-      message: error.message,
+      message: error.message, 
     });
   }
 };
@@ -101,7 +101,7 @@ const deleteProdact = async (req, res) => {
     const foundedProdact = prodacts.find((element) => element.id === id);
 
     if (!foundedProdact) {
-      return res.status(302).redirect("http://localhost:4001/get_all_products");
+      return res.status(302).redirect("http://localhost:4001/get_all_prodacts");
     }
 
     prodacts.forEach((item, idx) => {
@@ -111,7 +111,7 @@ const deleteProdact = async (req, res) => {
     });
 
     write_file("prodact.json", prodacts);
-    res.status(302).redirect("http://localhost:4001/get_all_products");
+    res.status(302).redirect("http://localhost:4001/get_all_prodacts");
   } catch (error) {
     res.status(500).json({
       message: error.message,

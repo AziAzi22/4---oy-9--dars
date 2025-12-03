@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -112,7 +112,7 @@
                 <div class="modal-content">
                   <div class="modal-header">
                     <h1 class="modal-title fs-5" id="exampleModalLabel">
-                      Update Prodact
+                      Update product
                     </h1>
                     <button
                       type="button"
@@ -124,7 +124,7 @@
                   <div class="modal-body">
                     <!-- form  -->
                     <form
-                      action="http://localhost:4001/update_Prodact/<%= foundedProdact.id %>"
+                      action="http://localhost:4001/update_prodact/<%= foundedProdact.id %>"
                       method="post"
                     >
                       <div class="mb-3">
@@ -204,7 +204,11 @@
               aria-hidden="true"
             >
               <div class="modal-dialog">
-                <form class="modal-content" method="post" action="http://localhost:4001/delete_Prodact/<%= foundedProdact.id %>">
+                <form
+                  class="modal-content"
+                  method="post"
+                  action="http://localhost:4001/delete_prodact/<%= foundedProdact.id %>"
+                >
                   <div class="modal-header">
                     <h1 class="modal-title fs-5" id="staticBackdropLabel">
                       <%= foundedProdact.title %>
@@ -216,9 +220,7 @@
                       aria-label="Close"
                     ></button>
                   </div>
-                  <div class="modal-body">
-                    Are you agree?
-                  </div>
+                  <div class="modal-body">Are you agree?</div>
                   <div class="modal-footer">
                     <button
                       type="button"
